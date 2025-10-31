@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo</title>
+  <style>
+    .block1 {
+      width: 100px;
+      height: 100px;
+      background-color: yellow;
+      border-width: 1px;
+    }
+
+    .block2 {
+      width: 100px;
+      height: 100px;
+      background-color: pink;
+      border-width: 1px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 创建 Vue 实例，初始化渲染的核心步骤:
+1.准备容器
+2.引包(官网)-开发版本/生产版本
+3.创建 Vue 实例 new Vue()
+4.指定配置项 el data => 渲染数据
+①el指定挂载点，选择器指定控制的是哪个盒子
+② data 提供数据 -->
+  <div class="box">
+    <!-- 插值表达式,为纯文本,无解析能力 -->
+    <h1>{{ msg }}</h1>
+    <h1>{{ msg.toUpperCase() }}</h1>
+    <h1>{{ age>=18?"成年":"未成年"}}</h1>
+    <!-- 一旦经行更改，则全部更改 -->
+    <h1>{{ msg="weizhi" }}</h1>
+    <!-- 以下创建两个盒子用于区分v-show和v-if
+    通过控制flag为true/false设置显示or消失
+    v-show适用于频繁出现消失切换的区域
+    v-if适用于要么出现要么消失（条件渲染） -->
+    <div class="block1" v-show="flag">这是一个v-show盒子</div>
+    <div class="block2" v-if="flag">这是一个v-if盒子</div>
+    <!-- 判断男女 -->
+    <div v-if="gender==1">男♂</div>
+    <div v-else>女♀</div>
+    <!-- 根据成绩评定奖励 -->
+    <div v-if="score>90">成绩评定A:奖励电脑一台</div>
+    <div v-else-if="score>70">成绩评定B:奖励周末郊游</div>
+    <div v-else-if="score>60">成绩评定C:奖励零食几包</div>
+    <div v-else>成绩评定D:惩罚一周不能玩手机</div>
+    <!-- 用v-on注册事件=添加监听+提供处理逻辑 
+   可以用@直接替换v-on
+   内联语句适用于逻辑简单-->
+    <button v-on:click="count--">-</button>
+    {{count}}
+    <button v-on:click="count++">+</button> <br>
+    <!--用v-on调用函数名-->
+    <button @click="fn">切换隐藏显示</button>
+    <h1 v-show="xs">???</h1>
+
+  </div>
+
+  <div class="box2">{{msg}}</div>
+  <div class="box3">{{msg}}</div>
+  <div id="app">
+    <div v-html="cs"></div>
+  </div>
+
+  <!--引入开发版本包-->
+  <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
+  <script>
+    // 引入VueJS核心包，在全局环境中就有了Vue构造函数
+    const box = new Vue({
+      //通过el配置选择器，指定Vue管理的是哪个盒子 
+      el: '.box',
+      // 通过data提供响应式数据
+      data: {
+        msg: "hello",
+        age: 10,
+        flag: true,
+        gender: 2,
+        score: 99,
+        count: 100,
+        xs: false
+      },
+      method:{
+        fn() {
+          // console.log("执行了fn",box.xs)
+          // 来回切换
+          // box.xs=!box.xs
+          // 所有methods里的函数，this都指向当前实例
+          // console.log(box===this)
+          this.xs=!this.xs
+        }
+      }
+    })
+
+    // 创建一个新的vue实例
+    new Vue({
+      el: '#app',
+      data: {
+        cs:
+          '<a href="https://www.itheima.com">heima</a>'
+      }
+    })
+
+  </script>
+</body>
+
+</html>

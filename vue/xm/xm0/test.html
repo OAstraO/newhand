@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style> 
+    </style>
+</head>
+<body>
+</body>
+<script>
+
+//     function Person(fn,ln,dob){
+//     this.fn=fn;
+//     this.ln=ln;
+//     this.dob=new Date(dob)
+// }
+// Person.prototype.getBirthYear=function(){
+//     return this.dob.getFullYear();
+// }
+// Person.prototype.getFullName=function(){
+//     return `${this.fn} ${this.ln}`;
+// }
+
+
+
+
+class Person{
+    constructor(fn,ln,dob){
+    this.fn=fn;
+    this.ln=ln;
+    this.dob=new Date(dob)
+    }
+getBirthYear(){
+    return this.dob.getFullYear();
+}
+getFullName(){
+    return `${this.fn} ${this.ln}`;
+}
+ }
+
+
+ 
+const p1=new Person('John','Doe','4-3-1999');
+console.log(p1.dob.getFullYear());
+console.log(p1.getFullName());
+console.log(p1);
+</script>
+</html>
