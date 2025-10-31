@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.fvti.hotel.dao.UserDao">
+    <select id="getUserByNo" resultType="User" parameterType="String">
+        select * from tbl_users where userNo = #{userNo}
+    </select>
+    <insert id="saveUser" parameterType="User">
+        insert into tbl_users values (#{userNo},#{userPwd},#{userName})
+    </insert>
+    <select id="loadUsers" resultType="User">
+        select * from tbl_users order by  userNo desc
+    </select>
+    <update id="updateUser" parameterType="User">
+        update  tbl_users set  userPwd=#{userPwd},userName=#{userName} where userNo=#{userNo}
+    </update>
+    <delete id="deleteUser" parameterType="String">
+        delete from  tbl_users where  userNo=#{userNo}
+    </delete>
+    <select id="selectByUserNo" resultType="User" parameterType="String">
+        select * from tbl_users where userNo = #{userNo}
+    </select>
+</mapper>

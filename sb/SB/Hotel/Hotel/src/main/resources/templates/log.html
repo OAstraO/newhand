@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>操作日志 - 酒店管理系统</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap-4.3.1-dist/css/bootstrap.min.css}" media="all"/>
+    <link rel="stylesheet" th:href="@{/vendor/fontawesome-free-5.8.1-web/css/all.css}" media="all"/>
+    <script type="text/javascript" th:src="@{/vendor/jquery/jquery-3.3.1.js}"></script>
+    <script type="text/javascript" th:src="@{/vendor/popper.js/popper.min.js}"></script>
+    <script type="text/javascript" th:src="@{/vendor/bootstrap-4.3.1-dist/js/bootstrap.min.js}"></script>
+    <style>
+        .log-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .table th {
+            background-color: #f8f9fa;
+        }
+        .no-modification {
+            color: #6c757d;
+            font-style: italic;
+        }
+        .modification-details {
+            color: #28a745;
+        }
+    </style>
+</head>
+<body th:style="'background-image: url(' + @{/pics/bgp.png} + '); background-size: cover; background-repeat: no-repeat; background-position: center;'">
+    <header th:replace="/common/menubar.html"></header>
+    
+    <div class="container">
+        <div class="log-container">
+            <h2 class="mb-4"><i class="fas fa-history"></i> 操作日志</h2>
+            
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <form th:action="@{/log}" method="get" class="form-inline">
+                        <input type="text" name="userNo" class="form-control mr-2" placeholder="输入用户编号搜索" th:value="${param.userNo}">
+                        <button type="submit" class="btn btn-primary">搜索</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>时间</th>
+                            <th>用户编号</th>
+                            <th>用户名</th>
+                            <th>操作</th>
+                            <th>详情</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="log : ${logs}">
+                            <td th:text="${#dates.format(log.operationTime, 'yyyy-MM-dd HH:mm:ss')}"></td>
+                            <td th:text="${log.userNo}"></td>
+                            <td th:text="${log.userName}"></td>
+                            <td th:text="${log.operation}"></td>
+                            <td>
+                                <span th:if="${log.modifiedObject == null}" class="no-modification">无修改操作</span>
+                                <div th:if="${log.modifiedObject != null}" class="modification-details">
+                                    <div th:text="'修改对象: ' + ${log.modifiedObject}"></div>
+                                    <div th:text="'修改字段: ' + ${log.modifiedField}"></div>
+                                    <div th:text="'原值: ' + ${log.oldValue}"></div>
+                                    <div th:text="'新值: ' + ${log.newValue}"></div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer th:replace="/common/footer.html"></footer>
+</body>
+</html> 

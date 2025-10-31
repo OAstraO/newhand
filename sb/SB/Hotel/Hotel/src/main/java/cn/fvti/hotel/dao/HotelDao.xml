@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.fvti.hotel.dao.HotelDao">
+
+    <select id="loadHotels" resultType="Hotel">
+        select *
+        from tbl_hotels
+        order by hotel_id desc
+    </select>
+    <insert id="addHotel" parameterType="Hotel">
+        insert into tbl_hotels(hotel_name,hotel_addr,hotel_phone,hotel_pic)
+        values(#{hotelName},#{hotelAddr},#{hotelPhone},#{hotelPic})
+    </insert>
+    <select id="getHotelById" parameterType="int" resultType="Hotel">
+        select *
+        from tbl_hotels
+        where hotel_id=#{hotelId}
+    </select>
+    <update id="updateHotel" parameterType="Hotel">
+        update tbl_hotels
+        set hotel_name=#{hotelName}, hotel_addr=#{hotelAddr}, hotel_phone=#{hotelPhone},hotel_room_count=#{hotelRoomCount},hotel_pic=#{hotelPic}
+        where hotel_id=#{hotelId}
+    </update>
+    <delete id="delHotel" parameterType="int">
+        delete from tbl_hotels
+        where hotel_id = #{hotelId}
+    </delete>
+
+</mapper>

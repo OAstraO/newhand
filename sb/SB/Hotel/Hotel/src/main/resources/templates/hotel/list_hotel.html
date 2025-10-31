@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/html">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" th:href="@{/vendor/bootstrap-4.3.1-dist/css/bootstrap.min.css}" media="all"/>
+  <link rel="stylesheet" th:href="@{/vendor/fontawesome-free-5.8.1-web/css/all.css}" media="all"/>
+  <script type="text/javascript" th:src="@{/vendor/jquery/jquery-3.3.1.js}"></script>
+  <script type="text/javascript" th:src="@{/vendor/popper.js/popper.min.js}"></script>
+  <script type="text/javascript" th:src="@{/vendor/bootstrap-4.3.1-dist/js/bootstrap.min.js}"></script>
+  <title>酒店房间管理系统-新分店登记</title>
+  <script type="text/javascript">
+
+    /*
+    function removeHotel(hotelId,hotelName){
+        if(confirm("您确认要删除分店["+hotelName+"]信息吗?")){
+            document.forms[0].action="<c:url value="/hotels"/>"+"/"+hotelId;
+            document.forms[0].submit();
+        }
+    }
+    */
+
+    var removedHotelId;
+
+    // function removeHotel(){
+    //
+    // }
+    function showRemoveModal(hotelId,hotelName){
+      removedHotelId=hotelId;
+      $("#promptMsg").text("您确认要删除分店["+hotelName+"]信息吗?");
+      $("#remove").on("click","#removeBtn",function (){
+        document.forms[0].action="/hotels/"+removedHotelId;
+        document.forms[0].submit();
+      });
+      $('#removeModal').modal('show');
+    }
+
+    function updateHotel(hotelId){
+      location.href="/hotels/"+hotelId;
+    }
+
+
+  </script>
+</head>
+<body>
+<form action="#" method="post">
+  <input type="hidden" name="_method" value="DELETE"/>
+</form>
+<header th:replace="/common/menubar.html"></header>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb" style="border-radius:0em">
+    <li class="breadcrumb-item">首页</li>
+    <li class="breadcrumb-item">分店管理</li>
+    <li class="breadcrumb-item active">分店列表</li>
+  </ol>
+</nav>
+<div class="container-fluid">
+  <div class="row">
+    <!--        <span th:if="${aaa != null}">-->
+    <!--            <div class="alert alert-danger col-12" role="alert">-->
+    <!--                ${alertMsg}-->
+    <!--            </div>-->
+    <!--        </span>-->
+    <table class="table">
+      <thead>
+      <tr>
+        <th scope="col">序号</th>
+        <th scope="col">分店名称</th>
+        <th scope="col">分店地址</th>
+        <th scope="col">分店电话</th>
+        <th scope="col">房间总数</th>
+        <th scope="col">操作</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="hotel:${hotelList}">
+        <td th:text="${hotel.hotelId}"></td>
+        <td>
+          <img style="margin-bottom:2px;" width="140" height="100"
+               th:src="@{/hotels/{hotelID}/pic(hotelID=${hotel.hotelId})}"/><br/>
+          <span th:text="${hotel.hotelName}"></span>
+        </td>
+        <td th:text="${hotel.hotelAddr}"></td>
+        <td th:text="${hotel.hotelPhone}"></td>
+        <td th:text="${hotel.hotelRoomCount}"></td>
+        <td>
+          <button class="btn btn-primary btn-sm"
+                  th:data-attr1="${hotel.hotelId}"
+                  th:onclick="updateHotel(this.getAttribute('data-attr1'));">修改</button>
+          <button class="btn btn-danger btn-sm"
+                  th:data-attr2="${hotel.hotelId}"
+                  th:data-attr3="${hotel.hotelName}"
+                  th:onclick="showRemoveModal(this.getAttribute('data-attr2'),this.getAttribute('data-attr3'));">删除</button>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<!--<div th:include="/common/remove-modal-dialog.html"/>-->
+<!--<div th:include="/common/alert-modal-dialog.html"/>-->
+<footer th:replace="/common/footer.html"></footer>
+
+
+<script type="text/javascript" th:if="${session.alertMsg ne null}">
+  $("#alertMsg").text("[[${session.alertMsg}]]");
+  $("#alertModal").modal('show');
+</script>
+</body>
+</html>

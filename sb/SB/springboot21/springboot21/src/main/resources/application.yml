@@ -1,0 +1,14 @@
+server:
+  port: 10001
+  servlet:
+    context-path: /yunjisuan3
+my:
+  name: 郑晓婷
+  address: 福州职业技术学院信息工程学院
+  favorites:
+     - 排球
+     - 乒乓球
+     - 跑步
+  age: 20
+  family: 爸爸、妈妈、爷爷、奶奶、妹妹
+

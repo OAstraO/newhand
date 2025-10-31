@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>注册 - 酒店管理系统</title>
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap-4.3.1-dist/css/bootstrap.min.css}" media="all"/>
+    <link rel="stylesheet" th:href="@{/vendor/fontawesome-free-5.8.1-web/css/all.css}" media="all"/>
+    <script type="text/javascript" th:src="@{/vendor/jquery/jquery-3.3.1.js}"></script>
+    <script type="text/javascript" th:src="@{/vendor/popper.js/popper.min.js}"></script>
+    <script type="text/javascript" th:src="@{/vendor/bootstrap-4.3.1-dist/js/bootstrap.min.js}"></script>
+    <style>
+        .register-container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 100px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .register-title {
+            color: #2c3e50;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .form-control {
+            border-radius: 5px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+        .btn-register {
+            background-color: #2ecc71;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        .btn-register:hover {
+            background-color: #27ae60;
+            transform: translateY(-2px);
+        }
+        .alert {
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body th:style="'background-image: url(' + @{/pics/bgp.png} + '); background-size: cover; background-repeat: no-repeat; background-position: center;'">
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="register-container">
+                <h2 class="register-title"><i class="fas fa-user-plus"></i> 注册新账号</h2>
+                <form action="/register" method="post" class="register-form">
+                    <div class="form-group">
+                        <label for="userNo"><i class="fas fa-user"></i> 账户名称</label>
+                        <input name="userNo" id="userNo" class="form-control" placeholder="请输入6位账号信息" maxlength="6" required>
+                        <small class="form-text text-muted">请输入6位数字作为账号</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="userName"><i class="fas fa-id-card"></i> 真实姓名</label>
+                        <input name="userName" id="userName" class="form-control" placeholder="请输入中文姓名" required>
+                        <small class="form-text text-muted">请输入您的中文姓名</small>
+                    </div>
+                    <span th:if="${errMsg} !=null">
+                        <div class="alert alert-danger text-center" th:text="${errMsg}">
+                        </div>
+                    </span>
+                    <div>
+                        <button type="submit" class="btn btn-register btn-success">
+                            <i class="fas fa-user-plus"></i> 注 册
+                        </button>
+                        <a href="/" class="btn btn-secondary btn-block mt-3">
+                            <i class="fas fa-arrow-left"></i> 返回登录
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="common/footer.html"></footer>
+
+<script>
+document.getElementById('userNo').addEventListener('input', function(e) {
+    this.value = this.value.replace(/[^\d]/g, '');
+});
+</script>
+</body>
+</html> 

@@ -1,0 +1,42 @@
+consumer:
+  username: lisi
+  age: 23
+  hobby: sing,read,sleep
+  subject: 100,150
+#  order: "{key1: 'value1'}"
+
+# 指定激活的profiles
+spring:
+  profiles:
+    active: pro
+---
+# 开发环境
+spring:
+  config:
+    activate:
+      on-profile: dev
+server:
+  port: 80
+---
+#测试环境
+spring:
+  config:
+    activate:
+      on-profile: test
+server:
+  port: 81
+---
+# 生产环境
+spring:
+  config:
+    activate:
+      on-profile: pro
+server:
+  port: 82
+
+
+# 公共配置
+# 指定激活的profiles
+#spring:
+#  profiles:
+#    active: pro

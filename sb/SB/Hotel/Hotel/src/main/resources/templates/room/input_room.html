@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" th:href="@{/vendor/bootstrap-4.3.1-dist/css/bootstrap.min.css}" media="all"/>
+    <link rel="stylesheet" th:href="@{/vendor/fontawesome-free-5.8.1-web/css/all.css}" media="all"/>
+    <script type="text/javascript" th:src="@{/vendor/jquery/jquery-3.3.1.js}"></script>
+    <script type="text/javascript" th:src="@{/vendor/popper.js/popper.min.js}"></script>
+    <script type="text/javascript" th:src="@{/vendor/bootstrap-4.3.1-dist/js/bootstrap.min.js}"></script>
+    <title>酒店房间管理系统-新分店登记</title>
+</head>
+<body>
+<header th:replace="/common/menubar.html"></header>
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb" style="border-radius:0em">
+        <li class="breadcrumb-item">首页</li>
+        <li class="breadcrumb-item">房间管理</li>
+        <li class="breadcrumb-item active">新增房间</li>
+    </ol>
+</nav>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 col-md-8">
+            <form name="roomFrm" th:action="@{/rooms}" method="post">
+                <div class="form-group">
+                    <label>房间编号</label>
+                    <input type="text" class="form-control" placeholder="请输入房间的编号" name="roomNo" length="30">
+                </div>
+                <div class="form-group">
+                    <label for="exampleFormControlSelect1">所属分店</label>
+                    <select class="form-control" id="exampleFormControlSelect1" name="hotel.hotelId">
+                        <option value="">-请选择-</option>
+                        <option th:each="hotel:${hotelList}" th:value="${hotel.hotelId}"
+                                th:text="${hotel.hotelName}"></option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>房间类型</label><br>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="inlineRadio1" name="roomType" value="a">
+                        <label class="form-check-label" for="inlineRadio1">单人间</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio"  id="inlineRadio2" name="roomType" value="b">
+                        <label class="form-check-label" for="inlineRadio2">双人间</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="inlineRadio3" name="roomType" value="c">
+                        <label class="form-check-label" for="inlineRadio3">三人间</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="inlineRadio4" name="roomType" value="d">
+                        <label class="form-check-label" for="inlineRadio4">贵宾套房</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" id="inlineRadio5" name="roomType" value="e">
+                        <label class="form-check-label" for="inlineRadio5">豪华商务房</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>屋内设施    </label><br>
+                    <div class="form-check form-check-inline" id="inlineCheckbox1">
+                        <input class="form-check-input" type="checkbox" name="roomEquip" value="a">
+                        <label class="form-check-label" for="inlineCheckbox1">大屏液晶</label>
+                    </div>
+                    <div class="form-check form-check-inline" id="inlineCheckbox2">
+                        <input class="form-check-input" type="checkbox" name="roomEquip" value="b">
+                        <label class="form-check-label" for="inlineCheckbox2">中央空调</label>
+                    </div>
+                    <div class="form-check form-check-inline" id="inlineCheckbox3">
+                        <input class="form-check-input" type="checkbox" name="roomEquip" value="c">
+                        <label class="form-check-label" for="inlineCheckbox3">高级卫浴</label>
+                    </div>
+                    <div class="form-check form-check-inline" id="inlineCheckbox4">
+                        <input class="form-check-input" type="checkbox" name="roomEquip" value="d">
+                        <label class="form-check-label" for="inlineCheckbox4">互联网接入</label>
+                    </div>
+                    <div class="form-check form-check-inline" id="inlineCheckbox5">
+                        <input class="form-check-input" type="checkbox" name="roomEquip" value="e">
+                        <label class="form-check-label" for="inlineCheckbox5">冲浪浴缸</label>
+                    </div>
+                    <div class="form-check form-check-inline" id="inlineCheckbox6">
+                        <input class="form-check-input" type="checkbox" name="roomEquip" value="f">
+                        <label class="form-check-label" for="inlineCheckbox6">卫星电视</label>
+                    </div>
+                    <div class="form-check form-check-inline" id="inlineCheckbox7">
+                        <input class="form-check-input" type="checkbox" name="roomEquip" value="g">
+                        <label class="form-check-label" for="inlineCheckbox7">冰箱</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="exampleFormControlSelect2">房间状态</label>
+                    <select class="form-control" id="exampleFormControlSelect2" name="roomStatus">
+                        <option value="">-请选择-</option>
+                        <option value="a">空置房间</option>
+                        <option value="b">已预订</option>
+                        <option value="c">退房保洁中</option>
+                        <option value="d">整理维修</option>
+                        <option value="e">已入住</option>
+                        <option value="f">未保洁</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>备注说明</label>
+                    <textarea name="roomMemo" rows="3" cols="50" class="form-control" placeholder="说明房间额外信息"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">新建房间</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:include="/common/alert-modal-dialog.html"/>
+<footer th:replace="/common/footer.html"></footer>
+
+<script type="text/javascript" th:inline="javascript">
+    function initFrm(){
+
+        var frm = document.forms['roomFrm'];
+        //初始化房间类型
+        frm.roomType[1].checked=true;
+        //初始化屋内设施
+        frm.roomEquip[0].checked=true;
+        frm.roomEquip[1].checked=true;
+        frm.roomEquip[2].checked=true;
+        //初始化房间状态
+        frm.roomStatus.options[1].selected=true;
+
+        if([[${errMsg ne null}]]){
+            $("#alertMsg").text('[[${errMsg}]]');
+            $("#alertModal").modal('show');
+        }
+    }
+    window.onload=initFrm();
+</script>
+</body>
+</html>

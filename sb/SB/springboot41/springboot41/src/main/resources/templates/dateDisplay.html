@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<span th:text="${#dates.format(now)}"></span><br/>
+<!--表示内置对象dates，用它的方法formate格式化时间-->
+<span th:text="${#dates.format(now,'yyyy-MM-dd HH:mm:ss')}"></span><br/>
+<span th:if="${#dates.hour(now) ge 0 and #dates.hour(now) lt 5}">凌晨不要熬夜</span><br/>
+<span th:if="${#dates.hour(now) ge 5 and #dates.hour(now) lt 12}">上午好</span><br/>
+<span th:if="${#dates.hour(now) ge 12 and #dates.hour(now) lt 18}">下午好</span><br/>
+<span th:if="${#dates.hour(now) ge 18 and #dates.hour(now) lt 23}">晚上好</span><br/>
+<span th:if="${#dates.hour(now) ge 23 and #dates.hour(now) lt 24}">夜已深，请休息</span><br/>
+</body>
+</html>

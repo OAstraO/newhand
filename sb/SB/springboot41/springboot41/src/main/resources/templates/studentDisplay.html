@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script type="text/javascript" th:inline="javascript">
+        alert(`欢迎你[[${#request.getAttribute('msg').name}]],你的学号是[[${#request.getAttribute('msg').userid}]]`)
+    </script>
+</head>
+<body>
+<table border="1">
+<tr>
+    <td>学号</td>
+    <td>姓名</td>
+    <td>性别</td>
+</tr>
+<tr>
+    <td th:text="${#request.getAttribute('msg').userid}"></td>
+    <td th:text="${#request.getAttribute('msg').name}"></td>
+    <td th:text="${#request.getAttribute('msg').sex}"></td>
+</tr>
+</table>
+</body>
+</html>

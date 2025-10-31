@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<!--action是提交文件到哪一个接口，method提交方法，文件要上传用post-->
+<form action="/uploadFile"method="post" enctype="multipart/form-data">
+    上传文件：<input type="file" value="请选择要上传的文件" name="uploadFile"><br>
+    <input type="submit" value="上传">
+    <img th:src="${fileName}">
+</form>
+
+</body>
+</html>

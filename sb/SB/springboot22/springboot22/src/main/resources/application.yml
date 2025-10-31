@@ -1,0 +1,11 @@
+server:
+  port: 20000
+book:
+  name: 哪吒2
+  author:
+    - 包子
+    - 扁肉
+    - 饺子
+  price: 69.0
+  linkEmail: zxt@qq.com
+  date: 2024/12/2

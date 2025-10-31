@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<table border="1">
+  <tr>
+    <td>行数</td>
+    <td>图书编号</td>
+    <td>图书名称</td>
+    <td>图书作者</td>
+    <td>管理</td>
+    <td>管理</td>
+    <td>管理</td>
+  </tr>
+  <tr th:each="book:${books}" th:bgcolor="${bookStat.even}?'#ffeeee':'#eeffff'">
+<!--th:each采用循环的方法，从变量books中取出每个值，放到变量book中 ？：三元运算符-->
+    <td th:text="${bookStat.count}"></td>
+    <td th:text="${book.id}"></td>
+    <td th:text="${book.name}"></td>
+    <td th:text="${book.author}"></td>
+    <td><a th:href="@{/update(id=${book.id},name=${book.name},author=${book.author})}">修改1</a></td>
+    <td><a th:href="@{|/update?id=${book.id}&name=${book.name}&author=${book.author}|}">修改2</a></td>
+    <td><a th:href="@{/update3/{id}/{name}/{author}(id=${book.id},name=${book.name},author=${book.author})}">修改3</a></td>
+  </tr>
+</table>
+
+<br>--------------------------------------------------<br>
+<br>下面我们改用*{}来取值 <br>
+<br>--------------------------------------------------<br>
+<table border="1">
+  <tr>
+    <td>图书编号</td>
+    <td>图书名称</td>
+    <td>图书作者</td>
+  </tr>
+  <tr th:each="book:${books}">
+    <td th:text="${book.id}"></td>
+    <td th:text="${book.name}"></td>
+    <td th:text="${book.author}"></td>
+  </tr>
+</table>
+
+
+<br>--------------------------------------------------<br>
+<br>下面我们改用*{}来取值，用th:object取对象<br>
+<br>--------------------------------------------------<br>
+table border="1">
+<tr>
+  <td>图书编号</td>
+  <td>图书名称</td>
+  <td>图书作者</td>
+</tr>
+<tr th:each="book:${books}" th:object="${book}">
+  <td th:text="${book.id}"></td>
+  <td th:text="${book.name}"></td>
+  <td th:text="${book.author}"></td>
+</tr>
+</table>
+
+
+</body>
+</html>

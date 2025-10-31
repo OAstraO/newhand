@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" th:href="@{/vendor/bootstrap-4.3.1-dist/css/bootstrap.min.css}" media="all"/>
+  <link rel="stylesheet" th:href="@{/vendor/fontawesome-free-5.8.1-web/css/all.css}" media="all"/>
+  <script type="text/javascript" th:src="@{/vendor/jquery/jquery-3.3.1.js}"></script>
+  <script type="text/javascript" th:src="@{/vendor/popper.js/popper.min.js}"></script>
+  <script type="text/javascript" th:src="@{/vendor/bootstrap-4.3.1-dist/js/bootstrap.min.js}"></script>
+  <title>酒店房间管理系统-房间信息修改</title>
+</head>
+<body>
+<header th:replace="/common/menubar.html"></header>
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb" style="border-radius:0em">
+    <li class="breadcrumb-item">首页</li>
+    <li class="breadcrumb-item">房间管理</li>
+    <li class="breadcrumb-item active">修改房间</li>
+  </ol>
+</nav>
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12 col-md-8">
+      <form name="roomFrm" th:action="@{/rooms/{roomId}(roomId=${room.roomId})}" method="post">
+        <div class="form-group">
+          <label>房间编号</label>
+          <input type="text" class="form-control" placeholder="请输入房间的编号" name="roomNo" length="30" th:value="${room.roomId}">
+        </div>
+        <div class="form-group">
+          <label for="exampleFormControlSelect1">所属分店</label>
+          <select class="form-control" id="exampleFormControlSelect1" name="hotel.hotelId">
+            <option value="">-请选择-</option>
+            <option th:each="hotel:${hotelList}"  th:value="${hotel.hotelId}" th:selected="${hotel.hotelId==room.hotel.hotelId}"
+                    th:text="${hotel.hotelName}"></option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>房间类型</label><br>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="roomType" value="a" id="inlineRadio1"
+                   th:checked="${room.roomType=='a'}">
+            <label class="form-check-label" for="inlineRadio1">单人间</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="roomType" value="b" id="inlineRadio2"
+                   th:checked="${room.roomType=='b'}">
+            <label class="form-check-label" for="inlineRadio2">双人间</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="roomType" value="c" id="inlineRadio3"
+                   th:checked="${room.roomType=='c'}">
+            <label class="form-check-label" for="inlineRadio3">三人间</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="roomType" value="d" id="inlineRadio4"
+                   th:checked="${room.roomType=='d'}"> >
+            <label class="form-check-label" for="inlineRadio4">贵宾套房</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="roomType" value="e" id="inlineRadio5"
+                   th:checked="${room.roomType=='e'}"> >
+            <label class="form-check-label" for="inlineRadio5">豪华商务房</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>屋内设施    </label><br>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="roomEquip" value="a" id="inlineCheckbox1"
+                   th:checked="${#lists.contains(room.roomEquip,'a')}">
+            <label class="form-check-label" for="inlineCheckbox1">大屏液晶</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="roomEquip" value="b" id="inlineCheckbox2"
+                   th:checked="${#lists.contains(room.roomEquip,'b')}">
+            <label class="form-check-label" for="inlineCheckbox2">中央空调</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="roomEquip" value="c" id="inlineCheckbox3"
+                   th:checked="${#lists.contains(room.roomEquip,'c')}">
+            <label class="form-check-label" for="inlineCheckbox3">高级卫浴</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="roomEquip" value="d"id="inlineCheckbox4"
+                   th:checked="${#lists.contains(room.roomEquip,'d')}">
+            <label class="form-check-label" for="inlineCheckbox4">互联网接入</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="roomEquip" value="e" id="inlineCheckbox5"
+                   th:checked="${#lists.contains(room.roomEquip,'e')}">
+            <label class="form-check-label" for="inlineCheckbox5">冲浪浴缸</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="roomEquip" value="f"id="inlineCheckbox6"
+                   th:checked="${#lists.contains(room.roomEquip,'f')}">
+            <label class="form-check-label" for="inlineCheckbox6">卫星电视</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" name="roomEquip" value="g"id="inlineCheckbox7"
+                   th:checked="${#lists.contains(room.roomEquip,'g')}">
+            <label class="form-check-label" for="inlineCheckbox7">冰箱</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="exampleFormControlSelect2">房间状态</label>
+          <select class="form-control" id="exampleFormControlSelect2" name="roomStatus">
+            <option value="">-请选择-</option>
+            <option value="a" th:selected="${room.roomStatus=='a'}">空置房间</option>
+            <option value="b" th:selected="${room.roomStatus=='b'}">已预订</option>
+            <option value="c" th:selected="${room.roomStatus=='c'}">退房保洁中</option>
+            <option value="d" th:selected="${room.roomStatus=='d'}">整理维修</option>
+            <option value="e" th:selected="${room.roomStatus=='e'}">已入住</option>
+            <option value="f" th:selected="${room.roomStatus=='f'}">未保洁</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>备注说明</label>
+          <textarea name="roomMemo" rows="3" cols="50" class="form-control" th:text="${room.roomMemo}"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">修改房间</button>
+      </form>
+    </div>
+  </div>
+</div>
+<footer th:replace="/common/footer.html"></footer>
+
+<span th:if="${errMsg ne null}">
+    <div th:include="/common/alert-modal-dialog.html"/>
+    <script type="text/javascript">
+
+        $("#alertMsg").text('${errMsg}');
+        $("#alertModal").modal('show');
+
+    </script>
+</span>
+</body>
+</html>

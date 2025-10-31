@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Title</title>
+</head>
+<body>
+<nav class="navbar navbar-expand-md navbar-light bg-light">
+  <a class="navbar-brand" href="#"><b>酒店房间管理系统</b></a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarSupportedContent">
+    <ul class="navbar-nav mr-auto">
+      <li class="nav-item active">
+        <a class="nav-link" th:href="@{/main}">首页</a>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          分店管理
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <a class="dropdown-item" th:href="@{/hotels/input}">新开分店</a>
+          <a class="dropdown-item" th:href="@{/hotels}">分店列表</a>
+        </div>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          房间管理
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <a class="dropdown-item" th:href="@{/rooms/input}">房间登记</a>
+          <a class="dropdown-item" th:href="@{/rooms}">房间列表</a>
+        </div>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          系统维护
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <a class="dropdown-item" th:href="@{/users/input}">操作员登记</a>
+          <a class="dropdown-item" th:href="@{/users}">操作员管理</a>
+        </div>
+      </li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+          日志管理
+        </a>
+        <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <a class="dropdown-item" th:href="@{/log}">操作日志</a>
+        </div>
+      </li>
+
+
+    </ul>
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item">
+        <a class="nav-link">
+          <i class="fas fa-user" style="color:deeppink"></i><span th:text="${session.loginedUser.userName}"/>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" th:data-attr1="${session.loginedUser.userName}"
+           th:onclick="showLogoutDlg(this.getAttribute('data-attr1'))">退出系统</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+<div class="modal fade" id="logoutModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">操作提示</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="logoutMsg"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">取消操作</button>
+        <button type="button" id="removeBtn" class="btn btn-primary" onclick="exitSys()">退出系统</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript">
+  function showLogoutDlg(userName){
+    $("#logoutMsg").text("尊敬的用户["+userName+"],您确认要退出系统吗?");
+    $("#logoutModal").modal('show');
+
+  }
+  function exitSys(){
+    location.href="/logout";
+  }
+</script>
+</body>
+</html>

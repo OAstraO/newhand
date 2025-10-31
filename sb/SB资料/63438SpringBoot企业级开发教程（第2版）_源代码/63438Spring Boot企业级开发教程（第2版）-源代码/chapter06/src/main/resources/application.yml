@@ -1,0 +1,24 @@
+spring:
+#  redis:
+#    host: localhost
+#    port: 6379
+#  cache:
+#    type: redis
+#    redis:
+#      use-key-prefix: true
+#      key-prefix: book_
+#      cache-null-values: false
+#      time-to-live: 400s
+  datasource:
+    url: "jdbc:mysql://localhost:3306/springbootdata?\
+    characterEncoding=utf-8&serverTimezone=Asia/Shanghai"
+    username: root
+    password: root
+  jpa:
+    show-sql: true
+
+
+#  cache:
+#    type: ehcache
+#    ehcache:
+#      config: classpath:ehcache.xml

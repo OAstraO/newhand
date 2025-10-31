@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ehcache xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="http://ehcache.org/ehcache.xsd"
+         updateCheck="false">
+    <diskStore path="D:\ehcache" />
+    <cache
+            name="book"
+            eternal="true"
+            diskPersistent="true"
+            maxElementsInMemory="1000"
+            overflowToDisk="false"
+            memoryStoreEvictionPolicy="LRU">
+        <bootstrapCacheLoaderFactory
+                class="net.sf.ehcache.store.DiskStoreBootstrapCacheLoaderFactory"
+                properties="bootstrapAsynchronously=true">
+        </bootstrapCacheLoaderFactory>
+    </cache>
+</ehcache>

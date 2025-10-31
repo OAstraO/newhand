@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" th:href="@{/vendor/bootstrap-4.3.1-dist/css/bootstrap.min.css}" media="all"/>
+  <link rel="stylesheet" th:href="@{/vendor/fontawesome-free-5.8.1-web/css/all.css}" media="all"/>
+  <script type="text/javascript" th:src="@{/vendor/jquery/jquery-3.3.1.js}"></script>
+  <script type="text/javascript" th:src="@{/vendor/popper.js/popper.min.js}"></script>
+  <script type="text/javascript" th:src="@{/vendor/bootstrap-4.3.1-dist/js/bootstrap.min.js}"></script>
+  <title>酒店房间管理系统-管理员列表</title>
+  <script type="text/javascript">
+
+    function updateUser(userNo){
+      location.href="/users/"+userNo;
+    }
+    var removeUserNo;
+    function showRemoveModal(UserNo,UserName){
+      removedUserNo=UserNo;
+      $("#promptMsg").text("您确认要删除管理员["+UserNo+"]信息吗?");
+      $("#remove").on("click","#removeBtn",function (){
+        document.forms[0].action="/users/"+removedUserNo;
+        document.forms[0].submit();
+      });
+      $('#removeModal').modal('show');
+    }
+  </script></head>
+<body>
+
+<form action="#" method="post">
+  <input type="hidden" name="_method" value="DELETE"/>
+</form>
+
+<header th:replace="/common/menubar.html"></header>
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb" style="border-radius:0em">
+    <li class="breadcrumb-item">首页</li>
+    <li class="breadcrumb-item">系统维护</li>
+    <li class="breadcrumb-item active">管理员列表</li>
+  </ol>
+</nav>
+<div class="container-fluid">
+  <div class="row">
+<!--    <c:if test="${not empty aaa}">-->
+<!--      <div class="alert alert-danger col-12" role="alert">-->
+<!--        ${alertMsg}-->
+<!--      </div>-->
+<!--    </c:if>-->
+    <table class="table">
+      <thead>
+      <tr>
+        <th scope="col">管理员编号</th>
+        <th scope="col">真实姓名</th>
+        <th scope="col">操作</th>
+      </tr>
+      </thead>
+      <tbody>
+      <tr th:each="user:${users}">
+          <td th:text="${user.userNo}"></td>
+          <td th:text="${user.userName}"></td>
+          <td>
+            <button class="btn btn-primary btn-sm" th:data-attr1="${user.userNo}" onclick="updateUser(this.getAttribute('data-attr1'));">修改</button>
+            <button class="btn btn-danger btn-sm"  th:data-attr2="${user.userNo}" th:data-attr3 ="${user.userName}"
+                    onclick="showRemoveModal(this.getAttribute('data-attr2'),this.getAttribute('data-attr3'));">删除</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div th:include="/common/remove-modal-dialog.html"/>
+<div th:include="/common/alert-modal-dialog.html"/>
+<footer th:replace="/common/footer.html"></footer>
+
+<span th:if="${alerMsg ne null}">
+  <script type="text/javascript">
+    $("#alertMsg").text("${alertMsg}");
+    $("#alertModal").modal('show');
+  </script>
+</span>
+</body>
+</html>
