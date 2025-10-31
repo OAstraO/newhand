@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context" xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd">
+<context:property-placeholder location="/properties/jdbc.properties"/><!--导入属性文件-->
+    <!--使用阿里巴巴生成数据源-->
+    <bean class="com.alibaba.druid.pool.DruidDataSource" id="dataSource">
+        <!--配置数据源的基本属性·-->
+        <property name="driverClassName" value="${jdbc.driverClassName}"/><!--驱动类-->
+        <property name="url" value="${jdbc.url}"/><!--数据库-->
+        <property name="username" value="${jdbc.username}"/><!--用户名-->
+        <property name="password" value="${jdbc.password}"/><!--密码-->
+    </bean>
+    <bean class="org.springframework.jdbc.datasource.DataSourceTransactionManager" id="transactionManager">
+        <property name="dataSource" ref="dataSource"/><!--用事务管理数据源 ref指明地址-->
+    </bean>
+    <tx:annotation-driven transaction-manager="transactionManager"/><!--用注解来驱动事务管理-->
+    <bean class="org.mybatis.spring.SqlSessionFactoryBean" id="sessionFactoryBean">
+        <property name="dataSource" ref="dataSource"/>
+        <property name="typeAliasesPackage" value="cn.fvti.pojo"/>
+        <property name="plugins">
+            <set>
+                <bean class="com.github.pagehelper.PageInterceptor">
+                    <property name="properties">
+                        <props>
+                            <prop key="helperDialect">mysql</prop>
+                        </props>
+                    </property>
+                </bean>
+            </set>
+        </property>
+    </bean>
+    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+        <property name="basePackage" value="cn.fvti.dao"/>
+    </bean>
+    <context:component-scan base-package="cn.fvti.service"/>
+</beans>

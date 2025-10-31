@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:tx="http://www.springframework.org/schema/tx"
+       xmlns:apo="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd http://www.springframework.org/schema/aop https://www.springframework.org/schema/aop/spring-aop.xsd">
+
+<!--生成链接数据库的数据源，id为dataSource-->
+<bean class="org.springframework.jdbc.datasource.DriverManagerDataSource" id="dataSource">
+<!--    配置链接数据库的驱动程序-->
+    <property name="driverClassName" value="com.mysql.jdbc.Driver" />
+<!--    配置连接要用什么协议，连接到哪一台主机，哪一个端口，哪一个数据库-->
+    <property name="url" value="jdbc:mysql://localhost:3306/spring" />
+<!--    数据库的用户名-->
+    <property name="username" value="root" />
+<!--    数据库的密码-->
+    <property name="password" value="123456" />
+<!--    以上为连接数据库的四要素-->
+
+</bean>
+<!--    使用spring自带的核心类 jdbcTemplate,生成对象,用来操作数据库-->
+    <bean class="org.springframework.jdbc.core.JdbcTemplate" id="jdbcTemplate">
+<!--        将上面第五行生成的数据源注入到jdbcTemplate的属性中-->
+        <property name="dataSource" ref="dataSource" />
+    </bean>
+
+<!--    生成一个AccountDao对象-->
+    <bean class="cn.fvti.AccountDaoImpl" id="accountDao">
+<!--        在这个对象中注入jdbcTemplate-->
+        <property name="jdbcTemplate" ref="jdbcTemplate" />
+    </bean>
+
+<!--    对异常进行事务管理-->
+    <bean class="org.springframework.jdbc.datasource.DataSourceTransactionManager" id="transactionManager">
+<!--        对数据源进行管理-->
+        <property name="dataSource" ref="dataSource" />
+    </bean>
+<!--<tx:advice id="txAdvice" transaction-manager="transactionManager">
+    <tx:attributes>
+&lt;!&ndash;        表示事务管理器对方法transfer转账方法进行事务管理&ndash;&gt;
+&lt;!&ndash;        要么全部执行，要么全不执行&ndash;&gt;
+        <tx:method name="transfer"/>
+    </tx:attributes>
+</tx:advice>
+    <apo:config>
+&lt;!&ndash;        (* cn.fvti.AccountDaoImpl.*(..)) 对应的是 返回类型 返回值 要空格&ndash;&gt;
+        <apo:pointcut id="txPointCut" expression="execution(* cn.fvti.AccountDaoImpl.*(..))"/>
+        <apo:advisor advice-ref="txAdvice" pointcut-ref="txPointCut" />
+    </apo:config>-->
+
+<!--    采用注解的方式进行事务管理-->
+<!--    写一个驱动注解，让事务管理器开始工作-->
+    <tx:annotation-driven transaction-manager="transactionManager"/>
+</beans>

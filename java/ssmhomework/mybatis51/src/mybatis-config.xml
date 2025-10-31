@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+<!--    导入数据源的配置-->
+    <properties resource="db.properties"/>
+    <typeAliases>
+<!--        定义别名包-->
+        <package name="cn.fvti.pojo"/>
+    </typeAliases>
+
+    <environments default="development">
+        <environment id="development">
+            <transactionManager type="JDBC"/>
+            <dataSource type="POOLED">
+                <property name="driver" value="${driver}"/>
+                <!-- 从数据源的配置文件中取值-->
+                <property name="url" value="${url}"/>
+                <!-- 从数据源的配置文件中取值-->
+                <property name="username" value="${username}"/>
+                <!-- 从数据源的配置文件中取值-->
+                <property name="password" value="${password}"/>
+                <!-- 从数据源的配置文件中取值-->
+            </dataSource>
+        </environment>
+    </environments>
+    <mappers>
+        <!-- 指明接口映射器的位置-->
+        <mapper class="cn.fvti.mapper.TeacherMapper"/>
+    </mappers>
+</configuration>

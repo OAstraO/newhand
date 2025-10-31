@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--映射文件-->
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--命名空间的格式=包名+文件名-->
+<mapper namespace="cn.fvti.User">
+    <!--    给这个查询动作取一个名字findById，查询的结果是Customer类型-->
+    <select id="findById"  resultType="cn.fvti.User">
+        -- 标准的sql语句，其中Customer是表名
+        select * from users where uid = #{uid}
+    </select>
+<!--    6. 在映射文件UserMapper.xml文件中增加<insert>语句，编写测试语句，向表中添加数据（自己的座号、姓名、年龄）。查询是否添加成功。-->
+    <insert id="addUser"  parameterType="cn.fvti.User">
+        insert into users (uid,uname,uage) values (#{uid},#{uname},#{uage})
+    </insert>
+<!--    7. 在映射文件UserMapper.xml文件中增加<update>语句，编写测试语句，修改表中数据。查询是否修改成功。-->
+    <update id="updateUsers" parameterType="cn.fvti.User">
+        update users set uid=#{uid},uname=#{uname},uage=#{uage} where uid=#{uid}
+    </update>
+<!--    8. 在映射文件UserMapper.xml文件中增加<delete>语句，编写测试语句，删除表中数据。查询是否删除成功。-->
+    <delete id="deleteUsers" parameterType="Integer">
+        delete from users where uid=#{uid}
+    </delete>
+</mapper>
