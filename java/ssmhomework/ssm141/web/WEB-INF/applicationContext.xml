@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context" xmlns:tx="http://www.springframework.org/schema/tx"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd http://www.springframework.org/schema/tx http://www.springframework.org/schema/tx/spring-tx.xsd">
+<!--导入两个属性文件-->
+    <context:property-placeholder location="/properties/*.properties"/>
+    <!--生成链接数据库的数据源-->
+    <bean class="org.apache.commons.dbcp2.BasicDataSource" id="dataSource">
+        <!--编写属性，从db。properties取值，给驱动配置-->
+        <property name="driverClassName" value="${jdbc.driver}"/>
+        <property name="url" value="${jdbc.url}"/>
+        <property name="username" value="${jdbc.username}"/>
+        <property name="password" value="${jdbc.password}"/>
+    </bean>
+    <bean class="org.springframework.jdbc.datasource.DataSourceTransactionManager" id="transactionManager">
+<!--        对上面的数据进行事务管理-->
+        <property name="dataSource" ref="dataSource"/>
+    </bean>
+<!--    注解驱动事务管理-->
+    <tx:annotation-driven transaction-manager="transactionManager"/>
+    <bean class="org.mybatis.spring.SqlSessionFactoryBean" id="sessionFactory">
+<!--        生成与数据库会话的工厂-->
+        <property name="dataSource" ref="dataSource"/>
+        <property name="typeAliasesPackage" value="cn.fvti.pojo"/>
+    </bean>
+    <bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+        <property name="basePackage" value="cn.fvti.dao"/>
+    </bean>
+         <context:component-scan base-package="cn.fvti.service"/>
+</beans>

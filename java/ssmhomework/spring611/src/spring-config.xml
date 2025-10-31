@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:util="http://www.springframework.org/schema/util"
+       xmlns:p="http://www.springframework.org/schema/p"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/util https://www.springframework.org/schema/util/spring-util.xsd">
+        <bean id="AutoEngine" class="cn.fvti.AutoEngine"/>
+        <bean id="ManualEngine" class="cn.fvti.ManualEngine"/>
+        <bean id="tire15" class="cn.fvti.Tire15"/>
+
+<!--        <property name="username" value="xxx"/>-->
+
+      <bean id="tire18" class="cn.fvti.Tire18"/>
+        <!--<bean id="tireN" class="cn.fvti.TireImpl">
+                <property name="radius" value="30"/>
+        </bean>-->
+        <bean id="tireN" class="cn.fvti.TireImpl" p:radius="20"/>
+
+        <!--<bean id="car" class="cn.fvti.car">
+                <property name="engine" ref="ManualEngine"/>
+                <property name="tire" ref="tire18"/>
+        </bean>-->
+<!--        <bean id="car" class="cn.fvti.car" p:engine-ref="ManualEngine" p:tire-ref="tire18"/>-->
+        <bean id="car" class="cn.fvti.car">
+                <constructor-arg index="0" ref="ManualEngine"/>
+                <constructor-arg index="1" ref="tire18"/>
+        </bean>
+
+
+        <!--        生成一部比亚迪汽车，配有手动发动机，15寸轮胎-->
+       <!-- <bean id="byd" class="cn.fvti.car">
+                <property name="engine" ref="ManualEngine"/>
+                <property name="tire" ref="tireN"/>
+        </bean>-->
+<!--        <bean id="byd" class="cn.fvti.car" p:engine-ref="ManualEngine" p:tire-ref="tire15"/>-->
+<!--        使用构造方法注入-->
+        <bean id="byd" class="cn.fvti.car">
+                <constructor-arg index="0" ref="AutoEngine"/>
+                <constructor-arg index="1" ref="tire15"/>
+        </bean>
+
+<!--        生成一部红旗汽车，配有自动发动机，15寸轮胎-->
+        <!--<bean id="hq" class="cn.fvti.car">
+                <property name="engine" ref="AutoEngine"/>
+                <property name="tire" ref="tire15"/>
+        </bean>-->
+<!--        <bean id="hq" class="cn.fvti.car" p:tire-ref="tireN" p:engine-ref="AutoEngine"/>-->
+        <bean id="hq" class="cn.fvti.car">
+                <constructor-arg index="0" ref="AutoEngine"/>
+                <constructor-arg index="1" ref="tireN"/>
+        </bean>
+</beans>

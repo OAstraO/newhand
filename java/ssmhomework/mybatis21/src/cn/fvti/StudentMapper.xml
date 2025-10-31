@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--命名空间：包名-文件名-->
+<mapper namespace="cn.fvti.StudentMapper">
+    <!--resultMap用于强行映射，id是给这个映射取名字，Student没有使用全限定名-->
+    <resultMap id="studentMap" type="Student">
+        <!-- id用于主键，property是实体的属性，column为列名-->
+        <!--确保查询返回的数据以及数据库表的列名都与类的属性正确匹配。-->
+        <id property="id" column="sid"/>
+        <result property="username" column="sname"/>
+        <result property="age" column="sage"/>
+    </resultMap>
+
+    <!--给查询的动作起一个名为findStudent，resultMap指明使用刚刚定义的映射-->
+    <select id="findStudent" resultMap="studentMap">
+        select * from student
+    </select>
+</mapper>

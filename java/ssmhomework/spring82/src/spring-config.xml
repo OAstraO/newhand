@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:aop="http://www.springframework.org/schema/aop"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd http://www.springframework.org/schema/aop https://www.springframework.org/schema/aop/spring-aop.xsd">
+<!--    生成StudentImpl的对象stu，目标对象-->
+    <bean class="cn.fvti.StudentImpl" id="stu"/>
+    <!--    生成MyAspect的对象myAspect，切面对象-->
+    <bean class="cn.fvti.MyAscept" id="myAscept"/>
+    <aop:config >
+<!--        指明切面在第6行中生成的那个对象-->
+        <aop:aspect ref="myAscept">
+<!--            指明切点的位置在哪，同时给切点起一个id -->
+            <aop:pointcut id="myPointCut" expression="execution(* cn.fvti.*.*(..))"/>
+<!--            前置增强-->
+            <aop:before method="before" pointcut-ref="myPointCut"/>
+<!--            环绕增强-->
+            <aop:around method="interceptor" pointcut-ref="myPointCut"/>
+<!--            后置增强-->
+            <aop:after method="after" pointcut-ref="myPointCut"/>
+        </aop:aspect>
+    </aop:config>
+</beans>

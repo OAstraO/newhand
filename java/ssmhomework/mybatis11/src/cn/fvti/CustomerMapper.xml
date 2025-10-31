@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--映射文件-->
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--命名空间的格式=包名+文件名-->
+<mapper namespace="cn.fvti.CustomerMapper">
+<!--    给这个查询动作取一个名字findCustomerById，查询的结果是Customer类型-->
+    <select id="findCustomerById" resultType="cn.fvti.Customer">
+-- 标准的sql语句，其中Customer是表名
+        select * from Customer where id = #{id}
+    </select>
+    <select id="findCustomerByName" resultType="cn.fvti.Customer" parameterType="String">
+        select *from customer where username like concat('*',#{value},'%');
+    </select>
+    <select id="addCustomer"  parameterType="cn.fvti.Customer">
+        insert into customer(username,job,phone)values(#{username},#{job},#{phone})
+    </select>
+    <select id="updateCustomer"  parameterType="cn.fvti.Customer">
+        update  customer set username=#{username},job=#{job},phone=#{phone}) where id=#{id}
+    </select>
+    <select id="deleteCustomer"  parameterType="Integer">
+       delete  from customer where  id=#{id}
+    </select>
+
+    <!--给查询动作取一个id名字,说明查询条件复杂，参数类型为Customer（在mybatis-config.xml用了别名包才可以直接这样写。）-->
+<!-- 据传入的 Customer 对象中的 username 字段，
+动态构建一个 SQL 查询，
+返回 customer 表中满足条件的所有客户记录。
+如果 username 为空或未定义，查询会返回所有客户记录。
+如果提供了一个有效的 username，查询会返回用户名中包含该值的所有客户记录。-->
+    <select id="findCustomerByNameAndJob" parameterType="Customer" resultType="Customer">
+        select * from customer where 1=1
+        <if test=" username !=null and username !=''">
+            and username like concat('%',#{username},'%')
+        </if>
+
+        <if test="job != null and job !=''">
+            and job=#{job}
+        </if>
+    </select>
+
+<!--动态条件筛选：只有在 job 变量有效且不为空时，查询才会添加对 job 字段的筛选条件。换句话说：
+如果 job 是 null 或者空字符串，该条件将不会被包含在最终的 SQL 查询中，查询将返回所有符合其他条件的记录。
+如果 job 有有效的值，那么查询将只返回 job 字段等于该值的记录。-->
+
+    <select id="findCustomerByNameAndJob2" parameterType="Customer" resultType="Customer">
+        select * from customer where 1=1
+        <choose>
+            <when test="username !=null and username !=''">
+                and username like concat('%',#{username},'%')
+            </when>
+            <when test="job !=null job !=''">
+                and job=#{job}
+            </when>
+            <otherwise>
+                and phone is not null
+            </otherwise>
+        </choose>
+    </select>
+    <select id="findCustomerByNameAndJob3" parameterType="Customer" resultType="Customer">
+        <where>
+            <choose>
+                <when test="username !=null and username !=''">
+                    and username like concat('%',#{username},'%')
+                </when>
+                <when test="job !=null job !=''">
+                    and job=#{job}
+                </when>
+                <otherwise>
+                    and phone is not null
+                </otherwise>
+            </choose>
+        </where>
+    </select>
+</mapper>

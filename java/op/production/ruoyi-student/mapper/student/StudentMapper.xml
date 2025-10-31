@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.student.mapper.StudentMapper">
+    
+    <resultMap type="Student" id="StudentResult">
+        <result property="studentId"    column="student_id"    />
+        <result property="studentName"    column="student_name"    />
+        <result property="studentClass"    column="student_class"    />
+        <result property="studentSchool"    column="student_school"    />
+        <result property="studentNum"    column="student_num"    />
+        <result property="studentEmail"    column="student_email"    />
+    </resultMap>
+
+    <sql id="selectStudentVo">
+        select student_id, student_name, student_class, student_school, student_num, student_email from student
+    </sql>
+
+    <select id="selectStudentList" parameterType="Student" resultMap="StudentResult">
+        <include refid="selectStudentVo"/>
+        <where>  
+            <if test="studentName != null  and studentName != ''"> and student_name like concat('%', #{studentName}, '%')</if>
+            <if test="studentClass != null  and studentClass != ''"> and student_class = #{studentClass}</if>
+            <if test="studentSchool != null  and studentSchool != ''"> and student_school = #{studentSchool}</if>
+            <if test="studentNum != null "> and student_num = #{studentNum}</if>
+            <if test="studentEmail != null  and studentEmail != ''"> and student_email = #{studentEmail}</if>
+        </where>
+    </select>
+    
+    <select id="selectStudentByStudentId" parameterType="Long" resultMap="StudentResult">
+        <include refid="selectStudentVo"/>
+        where student_id = #{studentId}
+    </select>
+
+    <insert id="insertStudent" parameterType="Student">
+        insert into student
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="studentId != null">student_id,</if>
+            <if test="studentName != null">student_name,</if>
+            <if test="studentClass != null">student_class,</if>
+            <if test="studentSchool != null">student_school,</if>
+            <if test="studentNum != null">student_num,</if>
+            <if test="studentEmail != null">student_email,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="studentId != null">#{studentId},</if>
+            <if test="studentName != null">#{studentName},</if>
+            <if test="studentClass != null">#{studentClass},</if>
+            <if test="studentSchool != null">#{studentSchool},</if>
+            <if test="studentNum != null">#{studentNum},</if>
+            <if test="studentEmail != null">#{studentEmail},</if>
+         </trim>
+    </insert>
+
+    <update id="updateStudent" parameterType="Student">
+        update student
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="studentName != null">student_name = #{studentName},</if>
+            <if test="studentClass != null">student_class = #{studentClass},</if>
+            <if test="studentSchool != null">student_school = #{studentSchool},</if>
+            <if test="studentNum != null">student_num = #{studentNum},</if>
+            <if test="studentEmail != null">student_email = #{studentEmail},</if>
+        </trim>
+        where student_id = #{studentId}
+    </update>
+
+    <delete id="deleteStudentByStudentId" parameterType="Long">
+        delete from student where student_id = #{studentId}
+    </delete>
+
+    <delete id="deleteStudentByStudentIds" parameterType="String">
+        delete from student where student_id in 
+        <foreach item="studentId" collection="array" open="(" separator="," close=")">
+            #{studentId}
+        </foreach>
+    </delete>
+</mapper>

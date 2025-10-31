@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--映射文件，从文档2.1.5cocy-->
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--命名空间！！=包名+文件名-->
+<mapper namespace="cn.fvti.mapper.HeaderMapper">
+<!--当实体类school的属性与表school的列名不一样，就要强行映射。使用resultMap映射器-->
+<!-- 两个映射器互相配合！-->
+    <resultMap id="HeaderResult" type="Header">
+        <!--主键的映射-->
+        <id column="hid" property="hid"/>
+        <!--非主键的映射-->
+        <result column="hname" property="hname" />
+        <!--调用另一个映射器-->
+        <association property="school" javaType="School" column="sid"
+                     select="cn.fvti.mapper.SchoolMapper.findSchoolById" />
+    </resultMap>
+    <!--不用resultType!!不是返回值类型！！用强行映射resultMap！！-->
+    <select id="findHeaderById" resultMap="HeaderResult">
+        select * from header where hid = #{id}
+    </select>
+
+    <resultMap id="HeaderResult2" type="Header">
+        <!--主键的映射-->
+        <id column="hid" property="hid"/>
+        <!--非主键的映射-->
+        <result column="hname" property="hname" />
+        <!--调用另一个映射器-->
+        <association property="school" javaType="School">
+            <id column="sid" property="sid" />
+            <result column="sname" property="sname"/>
+        </association>
+    </resultMap>
+    <!--不用resultType!!不是返回值类型！！用强行映射resultMap！！-->
+    <select id="findHeaderById2" resultMap="HeaderResult2">
+        select h.*,s.sname from header h,school s where hid = #{id} and h.sid=s.sid
+    </select>
+</mapper>

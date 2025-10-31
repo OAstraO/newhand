@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<!--命名空间！！=包名+文件名-->
+<mapper namespace="cn.fvti.mapper.SchoolMapper">
+<!-- 找学校！resultType不用全称要去做别名包-->
+    <select id="findSchoolById" resultType="school">
+        select * from school where sid = #{id}
+    </select>
+</mapper>
