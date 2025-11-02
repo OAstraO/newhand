@@ -1,0 +1,56 @@
+<template>
+  <div>
+    <nav class="py-2 bg-light border-bottom">
+        <div class="container d-flex flex-wrap">
+            <ul class="nav me-auto">
+                <li class="nav-item">
+                    <router-link to="" class="nav-link link-secondary px-2">
+                        推荐好文
+                    </router-link>
+                </li>
+                <li class="nav-item">
+                    <router-link to="" class="nav-link link-secondary px-2">
+                        热门景点
+                    </router-link>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <router-view v-slot="{component}" :articleList="articleList">
+        <component :is="component"/>
+    </router-view>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return {
+        articleList:[]
+    };
+  },
+  computed: {},
+  watch: {},
+  methods: {
+    // getArticle(){
+    //     this.axios.get('http://localhost:3000/articleList')
+    //     .then(response)=>{
+    //         if(response.status==200){
+    //             this.articleList=response.data
+    //         }
+    //     }
+    // }
+  },
+  created() {
+    this.getArticle()
+  },
+  mounted() {
+
+  },
+  components: {},
+}
+</script>
+
+<style scoped>
+
+</style>
